@@ -28,6 +28,12 @@ fun CharactersScreen(names: List<String>?, modifier: Modifier = Modifier) {
     }
 }
 
+private data class Character(val name: String, val description: String)
+
+
+
+// task 3: practice from our "data class" lesson, and change the signature of this method to
+// private fun CharacterCard(character: Character, modifier: Modifier = Modifier)
 @Composable
 private fun CharacterCard(name: String, description: String, modifier: Modifier = Modifier) {
     Card(
@@ -43,17 +49,20 @@ private fun CharacterCard(name: String, description: String, modifier: Modifier 
     }
 }
 
+// task 1: make the border red, or any other color you like.
+// tip: you must see the preview inside android studio to verify it.
 @Preview(showBackground = true)
 @Composable
-private fun CharacterCardPreview() {
+private fun CharacterCardPreview1() {
     RickTheme {
         CharacterCard("Rick Sanchez (Alive, Human)", "", Modifier.padding(16.dp))
     }
 }
 
+// task 2: why is preview this not taking the color from the theme?
 @Preview(showBackground = true)
 @Composable
-private fun CharacterCardWithDescriptionPreview() {
+private fun CharacterCardWithDescriptionPreview2() {
 
     CharacterCard("Rick Sanchez", "(Alive, Human)", Modifier.padding(16.dp))
 
@@ -61,7 +70,7 @@ private fun CharacterCardWithDescriptionPreview() {
 
 @Preview(showBackground = true)
 @Composable
-private fun CharactersScreenPreview() {
+private fun CharactersScreenPreview3() {
 
     CharactersScreen(listOf("Rick Sanchez (Alive, Human)", "Evil Rick (Dead, Human)"))
 
