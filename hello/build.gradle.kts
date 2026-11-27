@@ -4,7 +4,7 @@ plugins {
     application
 }
 
-println("aaa")
+
 
 dependencies {
 

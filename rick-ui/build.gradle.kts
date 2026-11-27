@@ -18,7 +18,12 @@ kotlin {
             implementation(compose.runtime)
             implementation(compose.foundation)
             implementation(compose.material3)
+            implementation(compose.components.uiToolingPreview)
             implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
         }
     }
+}
+
+dependencies {
+    androidRuntimeClasspath("androidx.compose.ui:ui-tooling:1.9.0")
 }

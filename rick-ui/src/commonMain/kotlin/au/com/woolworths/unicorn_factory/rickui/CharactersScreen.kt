@@ -7,36 +7,27 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import au.com.woolworths.unicorn_factory.rick.RickAndMortyRepository
+import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @Composable
-fun CharactersScreen(modifier: Modifier = Modifier) {
-    var names by remember { mutableStateOf<List<String>?>(null) }
-
-    LaunchedEffect(Unit) {
-        names = runCatching {
-            RickAndMortyRepository().getCharacterByName("rick")
-                ?.mapNotNull { it?.characterFields?.let { c -> "${c.name} (${c.status}, ${c.species})" } }
-        }.getOrNull().orEmpty()
-    }
-
+fun CharactersScreen(names: List<String>?, modifier: Modifier = Modifier) {
     MaterialTheme {
         Column(modifier.padding(16.dp)) {
-            val list = names
-            if (list == null) {
+            if (names == null) {
                 Text("Loading…")
             } else {
                 LazyColumn {
-                    items(list) { Text(it, Modifier.padding(vertical = 4.dp)) }
+                    items(names) { Text(it, Modifier.padding(vertical = 4.dp)) }
                 }
             }
         }
     }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun CharactersScreenPreview() {
+    CharactersScreen(listOf("Rick Sanchez (Alive, Human)", "Evil Rick (Dead, Human)"))
 }
