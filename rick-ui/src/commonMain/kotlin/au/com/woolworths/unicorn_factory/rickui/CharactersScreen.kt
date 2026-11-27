@@ -1,33 +1,55 @@
 package au.com.woolworths.unicorn_factory.rickui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @Composable
 fun CharactersScreen(names: List<String>?, modifier: Modifier = Modifier) {
-    MaterialTheme {
-        Column(modifier.padding(16.dp)) {
-            if (names == null) {
-                Text("Loading…")
-            } else {
-                LazyColumn {
-                    items(names) { Text(it, Modifier.padding(vertical = 4.dp)) }
-                }
+    Column(modifier.padding(16.dp)) {
+        if (names == null) {
+            Text("Loading…")
+        } else {
+            LazyColumn {
+                items(names) { CharacterCard(it, Modifier.padding(vertical = 4.dp)) }
             }
         }
+    }
+}
+
+@Composable
+private fun CharacterCard(name: String, modifier: Modifier = Modifier) {
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        border = BorderStroke(4.dp, MaterialTheme.colorScheme.primary),
+    ) {
+        Text(name, Modifier.padding(12.dp))
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun CharacterCardPreview() {
+    RickTheme {
+        CharacterCard("Rick Sanchez (Alive, Human)", Modifier.padding(16.dp))
     }
 }
 
 @Preview(showBackground = true)
 @Composable
 private fun CharactersScreenPreview() {
+
     CharactersScreen(listOf("Rick Sanchez (Alive, Human)", "Evil Rick (Dead, Human)"))
+
 }
