@@ -22,19 +22,24 @@ fun CharactersScreen(names: List<String>?, modifier: Modifier = Modifier) {
             Text("Loading…")
         } else {
             LazyColumn {
-                items(names) { CharacterCard(it, Modifier.padding(vertical = 4.dp)) }
+                items(names) { CharacterCard(it, "", Modifier.padding(vertical = 4.dp)) }
             }
         }
     }
 }
 
 @Composable
-private fun CharacterCard(name: String, modifier: Modifier = Modifier) {
+private fun CharacterCard(name: String, description: String, modifier: Modifier = Modifier) {
     Card(
         modifier = modifier.fillMaxWidth(),
         border = BorderStroke(4.dp, MaterialTheme.colorScheme.primary),
     ) {
-        Text(name, Modifier.padding(12.dp))
+        Column(Modifier.padding(12.dp)) {
+            Text(name)
+            if (description.isNotEmpty()) {
+                Text(description, style = MaterialTheme.typography.bodySmall)
+            }
+        }
     }
 }
 
@@ -42,8 +47,16 @@ private fun CharacterCard(name: String, modifier: Modifier = Modifier) {
 @Composable
 private fun CharacterCardPreview() {
     RickTheme {
-        CharacterCard("Rick Sanchez (Alive, Human)", Modifier.padding(16.dp))
+        CharacterCard("Rick Sanchez (Alive, Human)", "", Modifier.padding(16.dp))
     }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun CharacterCardWithDescriptionPreview() {
+
+    CharacterCard("Rick Sanchez", "(Alive, Human)", Modifier.padding(16.dp))
+
 }
 
 @Preview(showBackground = true)
