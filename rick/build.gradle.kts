@@ -1,8 +1,8 @@
 plugins {
-    id("org.jetbrains.kotlin.multiplatform") version "2.4.20"
-    id("com.android.kotlin.multiplatform.library") version "9.4.1"
-    id("org.jetbrains.kotlin.plugin.serialization") version "2.4.20"
-    id("com.apollographql.apollo") version "5.2.0"
+    id("org.jetbrains.kotlin.multiplatform")
+    id("com.android.kotlin.multiplatform.library")
+    id("org.jetbrains.kotlin.plugin.serialization")
+    id("com.apollographql.apollo")
 }
 
 kotlin {

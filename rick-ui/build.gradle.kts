@@ -1,14 +1,14 @@
 plugins {
-    id("org.jetbrains.kotlin.multiplatform") version "2.4.20"
-    id("com.android.kotlin.multiplatform.library") version "9.4.1"
-    id("org.jetbrains.kotlin.plugin.compose") version "2.4.20"
-    id("org.jetbrains.compose") version "1.12.0"
+    id("org.jetbrains.kotlin.multiplatform")
+    id("com.android.kotlin.multiplatform.library")
+    id("org.jetbrains.kotlin.plugin.compose")
+    id("org.jetbrains.compose")
 }
 
 kotlin {
     androidLibrary {
         namespace = "au.com.woolworths.unicorn_factory.rickui"
-        compileSdk = 35
+        compileSdk = 37
         minSdk = 24
     }
 
