@@ -2,16 +2,52 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
 
     <application>
+
+
         <activity
+            android:name="activity.MainActivity"
             android:exported="true"
-            android:launchMode="singleTask"
-            android:name="activity.MainActivity">
-        <intent-filter>
-            <action android:name="android.intent.action.MAIN" />
-            <category android:name="android.intent.category.LAUNCHER" />
-        </intent-filter>
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name="activity.DeepLinkActivity"
+            android:exported="true"
+            android:launchMode="singleTask">
+
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+<!--                http://rick/* -->
+<!--                unicorn_factory://rick/*   -->
+                <data android:scheme="unicorn_factory" />
+                <data android:scheme="http" />
+                <data android:host="rick" />
+<!--                <data android:pathPattern="/someparameter" />-->
+
+
+            </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="http" />
+                <data android:host="rick" />
+                <data android:pathPattern="/someparameter" />
+            </intent-filter>
+
         </activity>
 
     </application>

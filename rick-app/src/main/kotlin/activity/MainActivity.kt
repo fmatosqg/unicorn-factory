@@ -18,8 +18,24 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { RickTheme { CharactersScreen(names) } }
+        setContent {
+            RickTheme {
+                CharactersScreen(names)
+            }
+        }
         lifecycleScope.launch { names = fetchCharacterNames() }
+    }
+
+    override fun onStop() {
+        super.onStop()
+    }
+
+    override fun onResume() {
+        super.onResume()
+    }
+
+    override fun onPause() {
+        super.onPause()
     }
 
     private suspend fun fetchCharacterNames(): List<String> =

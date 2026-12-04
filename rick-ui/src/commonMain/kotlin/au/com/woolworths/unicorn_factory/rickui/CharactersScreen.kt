@@ -6,12 +6,17 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
@@ -31,19 +36,28 @@ fun CharactersScreen(names: List<String>?, modifier: Modifier = Modifier) {
 private data class Character(val name: String, val description: String)
 
 
-
 // task 3: practice from our "data class" lesson, and change the signature of this method to
 // private fun CharacterCard(character: Character, modifier: Modifier = Modifier)
 @Composable
 private fun CharacterCard(name: String, description: String, modifier: Modifier = Modifier) {
     Card(
         modifier = modifier.fillMaxWidth(),
-        border = BorderStroke(4.dp, MaterialTheme.colorScheme.primary),
+        shape = RoundedCornerShape(60),
+        border = BorderStroke(12.dp, MaterialTheme.colorScheme.primary),
     ) {
-        Column(Modifier.padding(12.dp)) {
-            Text(name)
+        Column(Modifier.padding(12.dp).padding(horizontal = 12.dp, vertical = 12.dp)) {
+            Text(
+                name,
+//                textAlign = TextAlign.Center
+            )
+
+
             if (description.isNotEmpty()) {
-                Text(description, style = MaterialTheme.typography.bodySmall)
+                Text(
+                    "hell wolrd\ntag", style = MaterialTheme.typography.bodySmall,
+
+                    textAlign = TextAlign.Right
+                )
             }
         }
     }
@@ -63,9 +77,9 @@ private fun CharacterCardPreview1() {
 @Preview(showBackground = true)
 @Composable
 private fun CharacterCardWithDescriptionPreview2() {
-
-    CharacterCard("Rick Sanchez", "(Alive, Human)", Modifier.padding(16.dp))
-
+    MaterialTheme(colorScheme = RickColors) {
+        CharacterCard("Rick Sanchez", "(Alive, Human)", Modifier.padding(16.dp))
+    }
 }
 
 @Preview(showBackground = true)
